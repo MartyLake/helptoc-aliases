@@ -51,6 +51,9 @@ def UpdateUserSettings() #{{{2
     g:helptoc.popup_drag = get(g:helptoc, 'popup_drag', true)
     g:helptoc.popup_close = get(g:helptoc, 'popup_close', 'none')
     g:helptoc.popup_scrollbar = get(g:helptoc, 'popup_scrollbar', false)
+    # Map extra filetypes onto a supported one so :HelpToc reuses an
+    # existing parser (e.g. {vimwiki: 'markdown', xmd: 'markdown'}).
+    g:helptoc.filetype_aliases = get(g:helptoc, 'filetype_aliases', {})
     # For sanitized tocs, allow the user to specify the level indicator
     g:helptoc.level_indicator = get(g:helptoc, 'level_indicator', '| ')
 enddef
