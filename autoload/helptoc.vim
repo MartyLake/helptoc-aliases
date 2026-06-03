@@ -1306,7 +1306,8 @@ def GetType(): string #{{{2
     if &buftype == 'terminal'
         return 'terminal'
     endif
-    return &filetype
+    var ft: string = &filetype
+    return g:helptoc.filetype_aliases->get(ft, ft)
 enddef
 
 def GetTocEntries(): list<dict<any>> #{{{2
