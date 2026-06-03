@@ -1300,7 +1300,10 @@ def TearDown() #{{{2
 enddef
 # Util {{{1
 def GetType(): string #{{{2
-    return &buftype == 'terminal' ? 'terminal' : &filetype
+    if &buftype == 'terminal'
+        return 'terminal'
+    endif
+    return &filetype
 enddef
 
 def GetTocEntries(): list<dict<any>> #{{{2
