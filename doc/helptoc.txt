@@ -314,6 +314,23 @@ popup_close	Table of contents popups have "none" as the default setting
 		with a mouse) you may choose to have them with: >
 			vim9 g:helptoc.popup_scrollbar = true
 <
+filetype_aliases
+		Dictionary that maps an arbitrary filetype to one of
+		helptoc's supported types (asciidoc, help, html,
+		man, markdown, tex, vim, xhtml).  Useful for filetypes
+		whose buffers structurally follow a supported syntax
+		but use a different 'filetype' value, e.g. a wiki
+		plugin that stores markdown-flavoured documents under
+		'vimwiki', or a custom extended-markdown 'xmd'.  Empty
+		by default. >
+			vim9 g:helptoc.filetype_aliases = {
+			    'vimwiki': 'markdown',
+			    'xmd':     'markdown',
+			}
+<		With the above, :HelpToc on a 'vimwiki' or 'xmd'
+		buffer parses headings using markdown rules (both
+		ATX-style # and setext === / --- underlines).
+
 NOTE: Information about the "popup_*" options, above, relate to popup options,
 which are explained at the 'second argument' part of |popup_create-arguments|.
 
